@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crystal Clear Eye Hospital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Crystal Clear Eye Hospital</h1>
+        <p>See the World Clearly!</p>
+        <nav>
+            <ul>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about">
+            <h2>About Our Hospital</h2>
+            <p>We fix eyes and make them happy. Our doctors are super nice!</p>
+            <img src="doctor.jpg" alt="Happy Eye" id="eyeImage">
+        </section>
+
+        <section id="services">
+            <h2>Our Services</h2>
+            <p>We do eye checks, glasses, and fun surgeries. Click to learn more!</p>
+            <button id="showMoreBtn">Show More Services</button>
+            <div id="moreServices" style="display: none;">
+                <p>Eye exams, laser fixes, kid-friendly games,frame styling and contact lens fitting!</p>
+            </div>
+        </section>
+
+        <section id="slideshow">
+            <h2>Our Happy Patients:</h2>
+            <img id="slideImage" src="doctor.jpg" alt="Doctor">
+            <button id="nextBtn">Next Picture</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>Contact us: email@crystalclear.com | Phone: 0114036341</p>
+        <p>&copy; 2025 Crystal Clear Eye Hospital</p>
+    </footer>
+
+    <script>document.getElementById('showMoreBtn').addEventListener('click', function() {
+    var more = document.getElementById('moreServices');
+    if (more.style.display === 'none') {
+        more.style.display = 'block';
+    } else {
+        more.style.display = 'none';
+    }
+});
+
+var images = ['doctor.jpg', 'eye.jpg', 'hospital.jpg'];
+var currentIndex = 0;
+
+document.getElementById('nextBtn').addEventListener('click', function() {
+    currentIndex = (currentIndex + 1) % images.length;
+    document.getElementById('slideImage').src = images[currentIndex];
+    setInterval(() => {
+        currentIndex = (currentIndex + 1) % images.length;
+        document.getElementById('slideImage').src = images[currentIndex];
+    }, 3000);
+});</script>
+</body>
+</html>
